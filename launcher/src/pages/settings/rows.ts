@@ -108,6 +108,14 @@ function gameRows(): string {
           </button>`}
         </div>
       </div>
+      <div class="setting-row" data-row-key="license">
+        <div class="setting-info">
+          <span class="setting-label">${tx('License')}</span>
+        </div>
+        <div class="setting-control-cell">
+          <button type="button" class="btn sm" data-action="open-link" data-link="license">${tx('View license')}</button>
+        </div>
+      </div>
       ${renderLauncherRows()}
       ${state.boot?.platform?.runnerChoices.length ? renderPins() : ''}
       ${gameTabLaunchFields.map(renderFieldByKey).join('')}
