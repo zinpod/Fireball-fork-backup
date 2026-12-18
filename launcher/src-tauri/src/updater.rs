@@ -535,7 +535,7 @@ fn allowed_release_entry(raw: &str) -> Option<PathBuf> {
     let second = iter.next();
     match (first, second) {
         (
-            "vodka.exe" | "larp.exe" | "vodka-launcher.exe" | "LICENSE" | "README.md"
+            "vodka.exe" | "larp.exe" | "vodka-launcher.exe" | "LICENSE" | "LICENSE-NOTICES.md" | "README.md"
             | "CHANGELOG.md",
             None,
         ) => Some(clean),
