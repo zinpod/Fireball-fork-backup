@@ -76,8 +76,23 @@ export function getLanguage(): Locale {
   return language
 }
 
+/**
+ * Fireball: show the product name as "Fireball" in every language. Message keys
+ * and translations keep upstream's wording, so only the displayed text changes.
+ * File names such as vodka.exe are lower case and stay as they are.
+ */
+export function brand(text: string): string {
+  // A folder named VODKA inside a path (C:\Games\VODKA\...) is left as it is.
+  return text.replace(/(?<![\\/])\bVODKA\b(?![\\/])/g, 'Fireball')
+}
+
+/** The catalog text for a message, before the Fireball name is applied. */
+export function lookup(source: string): string {
+  return Object.hasOwn(messages, source) ? messages[source] : source
+}
+
 export function t(source: string, ...args: (string | number)[]): string {
-  const text = Object.hasOwn(messages, source) ? messages[source] : source
+  const text = brand(lookup(source))
   if (!args.length) return text
   // Keep the two operands together in an RTL sentence. The inner isolates
   // still protect each operand (including Arabic digits and localized units).

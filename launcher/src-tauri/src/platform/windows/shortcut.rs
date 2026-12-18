@@ -31,9 +31,10 @@ use ::windows::{
 };
 use anyhow::{Context, Result, ensure};
 
-pub(crate) const NAME: &str = "VODKA.lnk";
-pub(crate) const ALTERNATE: Option<&str> = Some("VODKA (quick play).lnk");
-const PLAY: &str = "Play VODKA";
+// Fireball: its own shortcut names, so it never replaces an upstream VODKA shortcut.
+pub(crate) const NAME: &str = "Fireball.lnk";
+pub(crate) const ALTERNATE: Option<&str> = Some("Fireball (quick play).lnk");
+const PLAY: &str = "Play Fireball";
 
 fn with_link<T>(action: impl FnOnce(&IShellLinkW, &IPersistFile) -> Result<T>) -> Result<T> {
     struct Apartment;
